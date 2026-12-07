@@ -1,0 +1,23 @@
+{
+    "module_name": "测线分割 (Split Lines)",
+    "module_id": "split_lines_v1",
+    "description": "分割原始数据，得到多条测线的数据",
+    "author": "Li Jintai",
+    "version": "1.0",
+    "parameters": {
+        "input_data": {
+            "type": "ATEMData",
+            "description": "选择工区中的ATEM数据结构体",
+            "multi_select": true,
+            "required": true
+        },
+        "split_outDirPath": {
+            "value": "./splits",
+            "type": "str",
+            "is_path": true,
+            "path_type": "folder",
+            "description": "输出目录",
+            "more_info": "会将输入数据分割成多个文件，每个文件包含一个测线的数据(pyside6版本为无用参数)"
+        }
+    }
+}

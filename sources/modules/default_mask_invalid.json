@@ -1,0 +1,40 @@
+{
+    "module_name": "坏点自动标记 (Auto Mask)",
+    "module_id": "mask_invalid_v1",
+    "description": "自动检测ATEM数据中的坏点，将坏点值替换为999999.99",
+    "author": "Li Jintai",
+    "version": "2.0",
+    "parameters": {
+        "input_data": {
+            "type": "ATEMData",
+            "description": "输入数据节点",
+            "required": true
+        },
+        "spatial_window": {
+            "value": 5,
+            "type": "int",
+            "min": 3,
+            "max": 21,
+            "description": "空间滑动窗口",
+            "more_info": "建议 5~7（奇数）"
+        },
+        "mad_factor": {
+            "value": 3.5,
+            "type": "float",
+            "min": 1.0,
+            "max": 10.0,
+            "decimals": 1,
+            "description": "MAD阈值",
+            "more_info": "Hampel 阈值，建议 3.0~4.0"
+        },
+        "diff_std_threshold": {
+            "value": 0.8,
+            "type": "float",
+            "min": 0.1,
+            "max": 2.0,
+            "decimals": 2,
+            "description": "差分标准差阈值",
+            "more_info": "超过此值认为该层整体不可靠"
+        }
+    }
+}

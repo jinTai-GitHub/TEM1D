@@ -1,0 +1,14 @@
+{
+  "data": {
+    "split_inDataFile": "datas\\250815_data2\\T06_0815_25Hz_out_timeline_nh_noearly_timeline_cutline.txt",
+    "split_outDirPath": "datas\\250815_data2\\split_lines"
+  },
+  "description": {
+    "split_inDataFile": "分割数据测线,输入文件路径,输入文件路径",
+    "split_outDirPath": "分割数据测线,输出文件夹路径,会将输入文件分割成多个文件，每个文件包含一个测线的数据, 后缀_split.txt"
+  },
+  "type_info": {
+    "split_inDataFile": "str",
+    "split_outDirPath": "str"
+  }
+}

@@ -1,0 +1,281 @@
+{
+    "module_name": "航空电磁反演 (AEM Inversion_V2)",
+    "module_id": "atem_inversion1D_v2",
+    "description": "基于可控源电磁法的航空电磁一维反演",
+    "author": "Li Jintai",
+    "version": "2.0",
+    "parameters": {
+        "input_data": {
+            "type": "ATEMData",
+            "description": "选择工区中的ATEM数据结构体（已分割的测线数据）",
+            "multi_select": true,
+            "required": true
+        },
+        
+        "io_inv_file_dir_out": {
+            "value": "./datas/新工区4/invMods",
+            "type": "str",
+            "is_path": true,
+            "path_type": "folder",
+            "description": "反演输出文件夹路径",
+            "more_info": "反演结果会保存到这个文件夹中，后缀为_inv.csv"
+        },
+        
+        "io_inv_file_name_suffix": {
+            "value": "mod1D",
+            "type": "str",
+            "is_path": false,
+            "description": "反演输出文件后缀",
+            "more_info": "反演结果的后缀名字，默认为_mod1D.txt"
+        },
+
+        "overlap_obs_data_num": {
+            "value": 10,
+            "type": "int",
+            "description": "数据叠加去噪点数",
+            "min": 1,
+            "max": 50,
+            "more_info": "每条测线上进行数据叠加的点数，将每N个点的观测数据取平均值叠加"
+        },
+        
+        "system_hm_ramp_on": {
+            "value": [-0.00235, -0.00114],
+            "type": "array",
+            "item_type": "float",
+            "description": "hm发射波形, 发射波形上升沿时间",
+            "more_info": "单位：秒，取值范围: ramp_on[0] < ramp_on[1] < ramp_off[0] < ramp_off[1] = 0"
+        },
+        
+        "system_hm_ramp_off": {
+            "value": [-0.00103, 0.0],
+            "type": "array",
+            "item_type": "float",
+            "description": "hm发射波形, 发射波形下降沿时间",
+            "more_info": "单位：秒"
+        },
+        "system_lm_ramp_on": {
+            "value": [-0.0004, -0.00017],
+            "type": "array",
+            "item_type": "float",
+            "description": "hm发射波形, 发射波形上升沿时间",
+            "more_info": "单位：秒，取值范围: ramp_on[0] < ramp_on[1] < ramp_off[0] < ramp_off[1] = 0"
+        },
+        "system_lm_ramp_off": {
+            "value": [-0.00017, 0.0],
+            "type": "array",
+            "item_type": "float",
+            "description": "hm发射波形, 发射波形下降沿时间",
+            "more_info": "单位：秒"
+        },
+        
+        "system_n_turns": {
+            "value": 4,
+            "type": "int",
+            "description": "发射线圈匝数",
+            "min": 1,
+            "max": 20
+        },
+        
+        "system_radius": {
+            "value": 15,
+            "type": "int",
+            "description": "发射线圈半径",
+            "min": 1,
+            "max": 100,
+            "unit": "m"
+        },
+
+        "system_hm_usedCoulmn": {
+            "value": {"start": 0, "stop": 24, "step": 1},
+            "type": "dict",
+            "description": "使用的接收点时间序列范围, hm_times",
+            "more_info": "从 ATEM 数据中切片，slice(start, stop, step)"
+        },
+
+        "system_lm_usedCoulmn": {
+            "value": {"start": 0, "stop": 20, "step": 1},
+            "type": "dict",
+            "description": "使用的接收点时间序列范围, lm_times",
+            "more_info": "从 ATEM 数据中切片，slice(start, stop, step)"
+        },
+        
+        "system_distance_airplane_to_coils": {
+            "value": 36,
+            "type": "int",
+            "description": "飞机到吊舱的距离",
+            "min": 1,
+            "max": 200,
+            "unit": "m"
+        },
+        
+        "model_rho_back": {
+            "value": 1500,
+            "type": "float",
+            "description": "背景电阻率/初始模型电阻率",
+            "min": 0.1,
+            "max": 10000,
+            "unit": "Ω·m"
+        },
+        
+        "model_rho_lowwer_bound": {
+            "value": 1,
+            "type": "float",
+            "description": "电阻率反演下限",
+            "min": 0.01,
+            "max": 1000,
+            "unit": "Ω·m"
+        },
+        
+        "model_rho_upper_bound": {
+            "value": 3162,
+            "type": "float",
+            "description": "电阻率反演上限",
+            "min": 10,
+            "max": 10000,
+            "unit": "Ω·m"
+        },
+        
+        "model_layer_thicknesses": {
+            "value": [10.0, 10.0, 10.0, 10.0, 10.0, 15, 
+                     20.23, 26.75, 30.76, 35.38, 40.69, 46.79, 53.81, 61.88, 71.16],
+            "type": "array",
+            "item_type": "float",
+            "description": "模型每层厚度",
+            "more_info": "模型总层数为 len(thicknesses)+1，单位：m"
+        },
+        
+        "inv_preInv_num_mod": {
+            "value": 40,
+            "type": "int",
+            "description": "预反演参考模型数量",
+            "min": 1,
+            "max": 100,
+            "more_info": "从初始模型反演出的参考模型数量"
+        },
+        
+        "inv_preInv_num_process": {
+            "value": 12,
+            "type": "int",
+            "description": "预反演并行进程数",
+            "min": 1,
+            "max": 128,
+            "more_info": "不要大于CPU核心数"
+        },
+        
+        "inv_formalInv_pts_perNode": {
+            "value": 1,
+            "type": "int",
+            "description": "正式反演每节点处理点数",
+            "min": 1,
+            "max": 10,
+            "more_info": "每个进程一次处理N个接收点的数据"
+        },
+        
+        "inv_formalInv_num_process": {
+            "value": 12,
+            "type": "int",
+            "description": "正式反演并行进程数",
+            "min": 1,
+            "max": 128,
+            "more_info": "不要大于CPU核心数"
+        },
+        
+        "inv_obs_data_uncertainties": {
+            "value": 0.05,
+            "type": "float",
+            "description": "观测数据不确定度系数",
+            "min": 0.001,
+            "max": 0.5,
+            "decimals": 3,
+            "more_info": "标准差 = obs × 系数，越大越容易收敛但拟合较差"
+        },
+        
+        "inv_maxIter": {
+            "value": 30,
+            "type": "int",
+            "description": "最大迭代次数",
+            "min": 1,
+            "max": 100
+        },
+        
+        "inv_maxIterLS": {
+            "value": 20,
+            "type": "int",
+            "description": "最大线性搜索次数",
+            "min": 1,
+            "max": 50
+        },
+        
+        "inv_tolCG": {
+            "value": 0.001,
+            "type": "float",
+            "description": "线性搜索容差",
+            "min": 1e-6,
+            "max": 0.1,
+            "decimals": 6
+        },
+        
+        "inv_beta0_ratio": {
+            "value": 1.0,
+            "type": "float",
+            "description": "初始正则化参数",
+            "min": 0.001,
+            "max": 1000.0,
+            "decimals": 2,
+            "more_info": "数据拟合项与正则化项权衡系数"
+        },
+        
+        "inv_max_irls_iterations": {
+            "value": 20,
+            "type": "int",
+            "description": "IRLS最大迭代次数",
+            "min": 1,
+            "max": 50
+        },
+        
+        "inv_minGNiter": {
+            "value": 1,
+            "type": "int",
+            "description": "GN最小迭代次数",
+            "min": 1,
+            "max": 10
+        },
+        
+        "inv_coolingFacter": {
+            "value": 5.0,
+            "type": "float",
+            "description": "降温系数",
+            "min": 1.0,
+            "max": 10.0,
+            "more_info": "在更新时, 该参数会按照冷却因子的比例降低。现有参数值将除以冷却因子。必须大于1.0"
+        },
+        "inv_coolingRate": {
+            "value": 2,
+            "type": "int",
+            "description": "设定在降低参数之前连续迭代的次数。",
+            "min": 1,
+            "max": 3,
+            "more_info": "对于线性最小二乘优化问题，使用*1*；对于弱非线性优化问题，使用*2*；对于一般非线性优化问题，使用*3*"
+        },
+        "inv_chiFact": {
+            "value": 1.0,
+            "type": "float",
+            "description": "目标函数值 = inv_chiFacter*目标函数值",
+            "min": 1e-20,
+            "max": 1e20
+        },
+        "inv_update_beta": {
+            "value": true,
+            "type": "bool",
+            "description": "是否更新beta"
+        },
+        
+        "enable_dual_waveform": {
+            "value": true,
+            "type": "bool",
+            "description": "是否启用双波形反演",
+            "more_info": "True=LM和HM都参与反演；False=仅用HM反演，但最终仍正演两组波形用于对比"
+        }
+
+    }
+}

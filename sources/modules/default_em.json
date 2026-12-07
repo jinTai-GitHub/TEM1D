@@ -1,0 +1,58 @@
+{
+    "module_name": "测试模块 (测试模块)",
+    "module_id": "testModule_v1",
+    "description": "测试模块",
+    "author": "Li Jintai",
+    "version": "1.0",
+    "parameters": {
+        "max_iterations": {
+            "value": 100,
+            "type": "int",
+            "description": "最大迭代次数",
+            "min": 1,
+            "max": 10000
+        },
+        "target_rms": {
+            "value": 1.0,
+            "type": "float",
+            "description": "目标RMS误差",
+            "min": 0.001,
+            "max": 10.0,
+            "decimals": 3
+        },
+        "initial_resistivity": {
+            "value": [10.0, 10.0, 10.0, 10.0],
+            "type": "array",
+            "description": "初始电阻率模型 (Ω·m)",
+            "item_type": "float",
+            "min": 0.1,
+            "max": 10000.0
+        },
+        "layer_thickness": {
+            "value": [5.0, 10.0, 20.0],
+            "type": "array",
+            "description": "层厚度 (m)",
+            "item_type": "float",
+            "min": 0.1,
+            "max": 1000.0
+        },
+        "inversion_method": {
+            "value": "occam",
+            "type": "str",
+            "description": "反演算法",
+            "options": ["occam", "marquardt", "nlcg"]
+        },
+        "use_smoothness": {
+            "value": true,
+            "type": "bool",
+            "description": "启用平滑约束"
+        },
+        "output_folder": {
+            "value": "./results",
+            "type": "str",
+            "description": "输出目录",
+            "is_path": true,
+            "path_type": "folder"
+        }
+    }
+}

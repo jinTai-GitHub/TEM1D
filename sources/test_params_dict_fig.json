@@ -1,0 +1,76 @@
+{
+  "data": {
+    "fig_inv_file_dir_in": "datas\\250815_data2\\split_lines\\inv_results",
+    "fig_inv_file_dir_out": "datas\\250815_data2\\split_lines\\inv_results\\figs",
+    "system_rx_time_keys": [
+      "zoff1",
+      "zoff2",
+      "zoff3",
+      "zoff4",
+      "zoff5",
+      "zoff6",
+      "zoff7",
+      "zoff8",
+      "zoff9",
+      "zoff10",
+      "zoff11",
+      "zoff12",
+      "zoff13",
+      "zoff14",
+      "zoff15",
+      "zoff16",
+      "zoff17",
+      "zoff18",
+      "zoff19",
+      "zoff20",
+      "zoff21",
+      "zoff22",
+      "zoff23",
+      "zoff24"
+    ],
+    "system_usedCoulmn": {
+      "start": 0,
+      "stop": 22,
+      "step": 1
+    },
+    "system_distance_airplane_to_coils": 36,
+    "model_layer_thicknesses": [
+      5.0,
+      5.75,
+      6.6125,
+      7.604374999999999,
+      8.745031249999998,
+      10.056785937499997,
+      11.565303828124996,
+      13.300099402343745,
+      15.295114312695306,
+      17.5893814595996,
+      20.22778867853954,
+      23.26195698032047,
+      26.751250527368537,
+      30.763938106473816,
+      35.378528822444885,
+      40.68530814581162,
+      46.78810436768336,
+      53.80632002283586,
+      61.877268026261234,
+      71.15885823020041
+    ]
+  },
+  "description": {
+    "fig_inv_file_dir_in": "绘图example, 输入文件夹路径，会读取这个文件夹中全部后缀为_inv.csv的文件，并进行绘图",
+    "fig_inv_file_dir_out": "反演成果图example, 反演输出文件夹路径，绘图结果会输出到这个文件夹中， 后缀为_inv.png",
+    "system_rx_time_keys": "接收点时间序列名称,一个列表,记录了，原始数据中哪些列是接收点时间序列, 取值范围：与观测数据文件一致",
+    "system_usedCoulmn": "使用的接收点时间序列, slice(start, stop, step), 从system_rx_time_keys中切片出某些时刻用于数据反演, 取值范围：与system_rx_time_keys一致",
+    "system_distance_airplane_to_coils": "飞机到吊舱的距离，单位：米, 浮点数, system_distance_airplane_to_coils>0",
+    "model_layer_thicknesses": "模型每层厚度, 模型总层数为len(model_layer_thicknesses)+1, 浮点数,均大于0"
+  },
+  "type_info": {
+    "fig_inv_file_dir_in": "str",
+    "fig_inv_file_dir_out": "str",
+    "system_rx_time_keys": "list",
+    "system_usedCoulmn": "slice",
+    "system_distance_airplane_to_coils": "int",
+    "model_layer_thicknesses": "ndarray"
+  }
+}
